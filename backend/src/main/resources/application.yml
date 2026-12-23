@@ -1,0 +1,39 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: community-parking-backend
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://47.96.110.22:3306/community_parking?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: ${DB_PASSWORD:your_password}
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    # 改用 Slf4jImpl 接入 Logback，替代直接刷屏的 StdOutImpl
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+  global-config:
+    banner: false
+
+logging:
+  level:
+    root: INFO
+    com.parking: INFO
+    # 仅在 DEBUG 级别输出 Mapper SQL，演示结束后可改为 INFO 关闭
+    com.parking.mapper: DEBUG
+    org.springframework.web: WARN
+    com.zaxxer.hikari: WARN
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %clr(%-5level) %clr(%-36.36logger{36}){cyan} - %msg%n"
+
+app:
+  jwt:
+    # 生产环境应通过环境变量覆盖
+    secret: ${JWT_SECRET:community-parking-system-jwt-secret-key-2026-database-course}
+    expire-hours: 24
